@@ -1,0 +1,13 @@
+{
+  "name": "practica4-ci-cd",
+  "version": "1.0.0",
+  "description": "Práctica de integración continua con GitHub Actions",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "test": "node index.js"
+  },
+  "keywords": ["github-actions", "ci-cd", "devops"],
+  "author": "",
+  "license": "ISC"
+}

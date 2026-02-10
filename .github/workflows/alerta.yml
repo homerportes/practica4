@@ -1,0 +1,36 @@
+name: Alerta de Push a Main
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  notificar:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout del código
+        uses: actions/checkout@v3
+      
+      - name: Configurar Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+      
+      - name: Ejecutar programa Hola Mundo
+        run: |
+          echo "Ejecutando el programa..."
+          npm start
+      
+      - name: Enviar notificación a ntfy.sh
+        run: |
+          curl -H "Title: GitHub Actions - Homer Portes" \
+               -H "Priority: default" \
+               -H "Tags: github,ci-cd,devops" \
+               -d "✅ Nuevo push al repositorio ${{ github.repository }} en la rama main. 
+               Proyecto de: Homer Portes
+               Commit: ${{ github.event.head_commit.message }}
+               Autor: ${{ github.actor }}
+               SHA: ${{ github.sha }}" \
+               https://ntfy.sh/devops-itla
