@@ -25,12 +25,8 @@ jobs:
       
       - name: Enviar notificación a ntfy.sh
         run: |
-          curl -H "Title: GitHub Actions - Homer Portes" \
+          curl -H "Title: GitHub Actions" \
                -H "Priority: default" \
-               -H "Tags: github,ci-cd,devops" \
-               -d "✅ Nuevo push al repositorio ${{ github.repository }} en la rama main. 
-               Proyecto de: Homer Portes
-               Commit: ${{ github.event.head_commit.message }}
-               Autor: ${{ github.actor }}
-               SHA: ${{ github.sha }}" \
+               -H "Tags: github,devops" \
+               -d "Mensaje de Homer Portes 2024-1457" \
                https://ntfy.sh/devops-itla
